@@ -100,13 +100,26 @@ int main(){
     return 0;
 }
 
-//Stack application:-
-//1.Prefix
-//2.Postfix
-//3.Infix
-//4.Evaluate postfix
-//5.Infix to postfix
-//6.Infix to prefix
-//7.Tower of hanoi
-//8.Prefix sum
-//9.Postfix sum
+/*
+Stack application:-
+1.Prefix
+2.Postfix
+3.Infix
+4.Evaluate postfix
+5.Infix to postfix
+6.Infix to prefix
+7.Tower of hanoi
+8.Prefix sum
+9.Postfix sum
+*/
+
+//(4-9**4**10**9*(3+7)/4)
+//4-9**4**10**9*(3+7)/4()
+//4-9**4**10**9*3+7/4()()
+//4-94**10**9*3+7/4()()**
+//4-9410**9*3+7/4()()******
+//4-94109*3+7/4()()******
+//4-94109*3+74()()******/
+//4-941093+74()()******/*
+//4-94109374()()******/*+
+//494109374()()******/*+-

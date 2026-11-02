@@ -1,4 +1,4 @@
-
+/*
 //Base Condition
 //A programming technique or function which calling itself again and again until specific condition met.
 
@@ -144,5 +144,20 @@ int main()
     for (int i = 0; i < n; i++)
         printf("%d ", arr[i]);
 
+    return 0;
+}
+
+*/
+//1 Print Numbers from 1 to N
+#include <stdio.h>
+void print(int n){
+    if (n==0)
+        return;
+    print(n-1);
+    printf("%d\n", n);
+}
+int main(){
+    int n=5;
+    print(n);
     return 0;
 }

@@ -1,5 +1,5 @@
 
-
+/*
 //1 Print Numbers from 1 to N
 #include <stdio.h>
 void print(int n){
@@ -216,4 +216,49 @@ void reverseString(char* s, int sSize) {
         start++;
         end--;
     }
+}
+
+
+//Sum of digits
+#include <stdio.h>
+int sum(int n)
+{
+    if(n==0)
+    {
+        return 0;
+    }
+    return n % 10 + sum(n / 10);
+}
+
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    printf("%d",sum(n));
+    return 0;
+}
+*/
+
+
+
+#include <stdio.h>
+int sum(int n)
+{
+    if(n<10)
+    {
+        return n;
+    }
+    return sum(n%10+sum(n/10));
+}
+
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    while(n>=10)
+    {
+        n = sum(n);
+    }
+    printf("%d",n);
+    return 0;
 }
