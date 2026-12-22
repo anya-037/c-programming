@@ -35,12 +35,12 @@ int main()
     }
     return 0;
 }
-*/
+*git /
 
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
+#inclgitude <stdbool.h>
 
 int top=-1;
 int size;
@@ -123,3 +123,23 @@ Stack application:-
 //4-941093+74()()******/*
 //4-94109374()()******/*+
 //494109374()()******/*+-
+
+//Baseball game leetcode:-
+/*
+#include <stdlib.h>
+#define totalsumofrecord[1000];
+int top=-1;
+for(int i=0;i<operation;i++){
+    if(strcmp[operation]=="C",0){
+        top--;
+    }
+    else if(strcmp[operation]=="D",0){
+        totalsumofrecord=previousand*2;
+        top++;
+    }
+    else if(strcmp[operation]=="+",0){
+        totalsumofrecord=operation[i-1]+operation[i-2];
+        top++;
+    }
+}
+*/

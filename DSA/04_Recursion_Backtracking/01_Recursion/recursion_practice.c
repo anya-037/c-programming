@@ -237,8 +237,6 @@ int main()
     printf("%d",sum(n));
     return 0;
 }
-*/
-
 
 
 #include <stdio.h>
@@ -260,5 +258,29 @@ int main()
         n = sum(n);
     }
     printf("%d",n);
+    return 0;
+}
+*/
+
+//1 Count occurrence of a digit
+
+#include <stdio.h>
+
+int count(int n,int digit)
+{
+    if (n==0)
+        return 0;
+    if (n%10==digit)
+        return 1 + count(n/10,digit);
+    else
+        return count(n/10,digit);
+}
+
+int main()
+{
+    int n,digit;
+    scanf("%d",&n);
+    scanf("%d",&digit);
+    printf("%d",count(n,digit));
     return 0;
 }

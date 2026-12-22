@@ -1,0 +1,792 @@
+[1mdiff --git a/Basics/00_Practice_problems/electricity_bill.c b/Basics/00_Practice_problems/electricity_bill.c[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/Basics/00_Practice_problems/prime_number.c b/Basics/00_Practice_problems/prime_number.c[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/Basics/00_Practice_problems/sum_of_digits.c b/Basics/00_Practice_problems/sum_of_digits.c[m
+[1mdeleted file mode 100644[m
+[1mindex 41b7586..0000000[m
+[1m--- a/Basics/00_Practice_problems/sum_of_digits.c[m
+[1m+++ /dev/null[m
+[36m@@ -1,18 +0,0 @@[m
+[31m-[m
+[31m-#include <stdio.h>[m
+[31m-/*[m
+[31m-int sum(int n){[m
+[31m-    int sum=1;[m
+[31m-    while(n){[m
+[31m-        rem=n%10;[m
+[31m-    }[m
+[31m-    return sum;[m
+[31m-}[m
+[31m-[m
+[31m-int main(){[m
+[31m-    int n,result;[m
+[31m-    scanf("%d",&n);[m
+[31m-    result = sum(n);[m
+[31m-    printf("%d",result);[m
+[31m-    return 0;[m
+[31m-}*/[m
+\ No newline at end of file[m
+[1mdiff --git a/Basics/01_Variables_DataTypes/input_output.c b/Basics/01_Variables_DataTypes/input_output.c[m
+[1mdeleted file mode 100644[m
+[1mindex 8a98aba..0000000[m
+[1m--- a/Basics/01_Variables_DataTypes/input_output.c[m
+[1m+++ /dev/null[m
+[36m@@ -1,13 +0,0 @@[m
+[31m-#include <stdio.h>[m
+[31m-[m
+[31m-int main(){[m
+[31m-    int n;[m
+[31m-    char s1[100], s2[100];[m
+[31m-    scanf("%d", &n);[m
+[31m-    scanf(" %[^\n]", s1);[m
+[31m-    scanf(" %[^\n]", s2);[m
+[31m-    printf("Roll number: %d\n", n);[m
+[31m-    printf("Full Name: %s\n", s1);[m
+[31m-    printf("City: %s\n", s2);[m
+[31m-    return 0;[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/Basics/01_Variables_DataTypes/operators.c b/Basics/01_Variables_DataTypes/operators.c[m
+[1mdeleted file mode 100644[m
+[1mindex 50203c9..0000000[m
+[1m--- a/Basics/01_Variables_DataTypes/operators.c[m
+[1m+++ /dev/null[m
+[36m@@ -1,15 +0,0 @@[m
+[31m-[m
+[31m-//addition of two numbers by creating a function and then calling it :[m
+[31m-[m
+[31m-#include <stdio.h>[m
+[31m-int add(int a, int b){[m
+[31m-    return a + b;[m
+[31m-}[m
+[31m-[m
+[31m-int main(){[m
+[31m-    int a, b;[m
+[31m-    scanf("%d%d",&a,&b);[m
+[31m-    int result = add(a,b);[m
+[31m-    printf("%d",result);[m
+[31m-    return 0;[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/Basics/bin/circularlinkedlist b/Basics/bin/circularlinkedlist[m
+[1mdeleted file mode 100644[m
+[1mindex dc0074e..0000000[m
+[1m--- a/Basics/bin/circularlinkedlist[m
+[1m+++ /dev/null[m
+[36m@@ -1,164 +0,0 @@[m
+[31m-/*[m
+[31m-// Circular linked list[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-[m
+[31m-struct Node[m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-struct Node *insertAtFirst(struct Node *head, int val)[m
+[31m-{[m
+[31m-    struct Node *newNode = malloc(sizeof(struct Node));[m
+[31m-    // Base condition[m
+[31m-    if (newNode == NULL)[m
+[31m-    {[m
+[31m-        printf("Memory allocation failed\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    newNode->data = val;[m
+[31m-    // Check if empty or not[m
+[31m-    if (head == NULL)[m
+[31m-    {[m
+[31m-        newNode->next = newNode;[m
+[31m-        return newNode;[m
+[31m-    }[m
+[31m-    struct Node *temp = head;[m
+[31m-    while (temp->next != head)[m
+[31m-    {[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    newNode->next = head;[m
+[31m-    temp->next = newNode;[m
+[31m-    head = newNode;[m
+[31m-    return head;[m
+[31m-}[m
+[31m-    [m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node *head = NULL;[m
+[31m-    head = insertAtFirst(head, 10);[m
+[31m-    head = insertAtFirst(head, 20);[m
+[31m-    head = insertAtFirst(head, 30);[m
+[31m-    head = insertAtFirst(head, 40);[m
+[31m-    head = insertAtFirst(head, 50);[m
+[31m-    head = insertAtFirst(head, 60);[m
+[31m-    head = insertAtFirst(head, 70);[m
+[31m-    head = insertAtFirst(head, 80);[m
+[31m-    head = insertAtFirst(head, 90);[m
+[31m-    head = insertAtFirst(head, 100);[m
+[31m-    struct Node *temp = head;[m
+[31m-    while (temp->next != head)[m
+[31m-    {[m
+[31m-        printf("%d->", temp->data);[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    printf("%d->", temp->data);[m
+[31m-    printf("head");[m
+[31m-    return 0;[m
+[31m-}[m
+[31m-[m
+[31m-//insert at last[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-[m
+[31m-struct Node[m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-struct Node *insertAtLast(struct Node *head, int val)[m
+[31m-{[m
+[31m-    struct Node *newNode = malloc(sizeof(struct Node));[m
+[31m-[m
+[31m-    // Base condition[m
+[31m-    if (newNode == NULL)[m
+[31m-    {[m
+[31m-        printf("Memory allocation failed\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    newNode->data = val;[m
+[31m-    // Check if empty[m
+[31m-    if (head == NULL)[m
+[31m-    {[m
+[31m-        newNode->next = newNode;[m
+[31m-       return newNode;[m
+[31m-    }[m
+[31m-    struct Node *temp = head;[m
+[31m-    // Find the last node[m
+[31m-    while (temp->next != head)[m
+[31m-    {[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    // Insert at last[m
+[31m-    temp->next = newNode;[m
+[31m-    newNode->next = head;[m
+[31m-    return head;[m
+[31m-}[m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node *head = NULL;[m
+[31m-    head = insertAtLast(head, 10);[m
+[31m-    head = insertAtLast(head, 20);[m
+[31m-    head = insertAtLast(head, 30);[m
+[31m-    head = insertAtLast(head, 40);[m
+[31m-    head = insertAtLast(head, 50);[m
+[31m-    struct Node *temp = head;[m
+[31m-    while (temp->next != head)[m
+[31m-    {[m
+[31m-        printf("%d->", temp->data);[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    printf("%d->", temp->data);[m
+[31m-    printf("head");[m
+[31m-    return 0;[m
+[31m-}[m
+[31m-*/[m
+[31m-[m
+[31m-//insert at any position[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-[m
+[31m-struct Node[m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-[m
+[31m-struct Node *insertAtPosition(struct Node *head, int val, int pos)[m
+[31m-{[m
+[31m-    struct Node *newNode = malloc(sizeof(struct Node));[m
+[31m-[m
+[31m-    // Base condition[m
+[31m-    if (newNode == NULL)[m
+[31m-    {[m
+[31m-        printf("Memory allocation failed\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-[m
+[31m-    newNode->data = val;[m
+[31m-[m
+[31m-    // Check if empty[m
+[31m-    if (head == NULL)[m
+[31m-    {[m
+[31m-        newNode->next = newNode;[m
+[31m-        return newNode;[m
+[31m-    }[m
+[31m-[m
+[31m-    struct Node *temp = head;[m
+[31m-    // Find the node[m
+[31m-    for (int i = 1; i < pos - 1; i++)[m
+[31m-    {[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    // Insert new node[m
+[31m-    newNode->next = temp->next;[m
+[31m-    temp->next = newNode;[m
+[31m-    return head;[m
+[31m-}[m
+[31m-int main()[m
+[31m-{[m
+[31m-    [m
+[31m-    return 0;[m
+[31m-}[m
+[1mdiff --git a/Basics/bin/doublylinkedlist b/Basics/bin/doublylinkedlist[m
+[1mdeleted file mode 100644[m
+[1mindex f089b1c..0000000[m
+[1m--- a/Basics/bin/doublylinkedlist[m
+[1m+++ /dev/null[m
+[36m@@ -1,232 +0,0 @@[m
+[31m-[m
+[31m-//Doubly linked list[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-struct Node [m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *prev;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-[m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node ni;[m
+[31m-    ni.data = 10;[m
+[31m-    ni.next = NULL;[m
+[31m-    ni.prev = NULL;[m
+[31m-    printf("NULL><%d><",ni.data);[m
+[31m-    printf("NULL");[m
+[31m-}[m
+[31m-[m
+[31m-struct Node *insertAtFirst(struct Node *head,int val)[m
+[31m-{[m
+[31m-    struct Node *newNode = malloc(sizeof(struct Node));[m
+[31m-    if(newNode == NULL)[m
+[31m-    {[m
+[31m-        printf("memory allocation failed\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    newNode->data =  val;[m
+[31m-    newNode->prev = NULL;[m
+[31m-    newNode->next = NULL;[m
+[31m-    if(head==NULL)[m
+[31m-    {[m
+[31m-        return newNode;[m
+[31m-    }[m
+[31m-    newNode->next = head;[m
+[31m-    head->prev = newNode;[m
+[31m-    head = newNode;[m
+[31m-    return head;[m
+[31m-}[m
+[31m-struct Node *insertAtLast(struct Node *head,int val)[m
+[31m-{[m
+[31m-    struct Node *newNode = malloc(sizeof(struct Node));[m
+[31m-    if(newNode==NULL)[m
+[31m-    {[m
+[31m-        printf("Memory Allocaton failed\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    newNode->data = val;[m
+[31m-    newNode->prev = NULL;[m
+[31m-    newNode->next = NULL;[m
+[31m-    if(head==NULL)[m
+[31m-    {[m
+[31m-        return newNode;[m
+[31m-    }[m
+[31m-    struct Node *temp = head;[m
+[31m-    while(temp->next != NULL)[m
+[31m-    {[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    temp->next = newNode;[m
+[31m-    newNode->prev = temp;[m
+[31m-    return head;[m
+[31m-}[m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node *head = NULL;[m
+[31m-    head = insertAtFirst(head,10);[m
+[31m-    head = insertAtFirst(head,20);[m
+[31m-    head = insertAtFirst(head,30);[m
+[31m-    head = insertAtLast(head,40);[m
+[31m-    struct Node *temp = head;[m
+[31m-    printf("NULL <-> ");[m
+[31m-    while(temp!=NULL)[m
+[31m-    {[m
+[31m-        printf("%d <-> ",temp->data);[m
+[31m-        temp=temp->next;[m
+[31m-    }[m
+[31m-    printf("NULL");[m
+[31m-return 0;[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-//create two functions {a} insert element at any place {b} delete any node[m
+[31m-//insert element at any place[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-struct Node[m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *prev;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-struct Node *insertAtPosition(struct Node *head, int val, int pos)[m
+[31m-{[m
+[31m-    struct Node *newNode = malloc(sizeof(struct Node));[m
+[31m-[m
+[31m-    if(newNode == NULL)[m
+[31m-    {[m
+[31m-        printf("Memory allocation failed\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    newNode->data = val;[m
+[31m-    newNode->prev = NULL;[m
+[31m-    newNode->next = NULL;[m
+[31m-    if(pos == 1)[m
+[31m-    {[m
+[31m-        newNode->next = head;[m
+[31m-[m
+[31m-        if(head != NULL)[m
+[31m-        {[m
+[31m-            head->prev = newNode;[m
+[31m-        }[m
+[31m-        head = newNode;[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    struct Node *temp = head;[m
+[31m-    for(int i = 1; i < pos - 1 && temp != NULL; i++)[m
+[31m-    {[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    if(temp == NULL)[m
+[31m-    {[m
+[31m-        printf("Invalid position\n");[m
+[31m-        free(newNode);[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    newNode->next = temp->next;[m
+[31m-    newNode->prev = temp;[m
+[31m-    if(temp->next != NULL)[m
+[31m-    {[m
+[31m-        temp->next->prev = newNode;[m
+[31m-    }[m
+[31m-[m
+[31m-    temp->next = newNode;[m
+[31m-[m
+[31m-    return head;[m
+[31m-}[m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node *head = NULL;[m
+[31m-    head = insertAtPosition(head, 10, 1);[m
+[31m-    head = insertAtPosition(head, 20, 2);[m
+[31m-    head = insertAtPosition(head, 40, 3);[m
+[31m-    head = insertAtPosition(head, 30, 3);[m
+[31m-    struct Node *temp = head;[m
+[31m-    printf("NULL <-> ");[m
+[31m-    while(temp != NULL)[m
+[31m-    {[m
+[31m-        printf("%d <-> ", temp->data);[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    printf("NULL");[m
+[31m-    return 0;[m
+[31m-}[m
+[31m-[m
+[31m-// delete any node[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-struct Node[m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *prev;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-struct Node *deleteAtPosition(struct Node *head, int pos)[m
+[31m-{[m
+[31m-    if(head == NULL)[m
+[31m-    {[m
+[31m-        printf("List is empty\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    struct Node *temp = head;[m
+[31m-    if(pos == 1)[m
+[31m-    {[m
+[31m-        head = head->next;[m
+[31m-        if(head != NULL)[m
+[31m-        {[m
+[31m-            head->prev = NULL;[m
+[31m-        }[m
+[31m-        free(temp);[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    for(int i = 1; i < pos && temp != NULL; i++)[m
+[31m-    {[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    if(temp == NULL)[m
+[31m-    {[m
+[31m-        printf("Invalid position\n");[m
+[31m-        return head;[m
+[31m-    }[m
+[31m-    temp->prev->next = temp->next;[m
+[31m-    if(temp->next != NULL)[m
+[31m-    {[m
+[31m-        temp->next->prev = temp->prev;[m
+[31m-    }[m
+[31m-    free(temp);[m
+[31m-    return head;[m
+[31m-}[m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node *head = NULL;[m
+[31m-    struct Node *n1 = malloc(sizeof(struct Node));[m
+[31m-    struct Node *n2 = malloc(sizeof(struct Node));[m
+[31m-    struct Node *n3 = malloc(sizeof(struct Node));[m
+[31m-    struct Node *n4 = malloc(sizeof(struct Node));[m
+[31m-    n1->data = 10;[m
+[31m-    n1->prev = NULL;[m
+[31m-    n1->next = n2;[m
+[31m-    n2->data = 20;[m
+[31m-    n2->prev = n1;[m
+[31m-    n2->next = n3;[m
+[31m-    n3->data = 30;[m
+[31m-    n3->prev = n2;[m
+[31m-    n3->next = n4;[m
+[31m-    n4->data = 40;[m
+[31m-    n4->prev = n3;[m
+[31m-    n4->next = NULL;[m
+[31m-    head = n1;[m
+[31m-    head = deleteAtPosition(head, 3);[m
+[31m-    struct Node *temp = head;[m
+[31m-    printf("NULL <-> ");[m
+[31m-    while(temp != NULL)[m
+[31m-    {[m
+[31m-        printf("%d <-> ", temp->data);[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    printf("NULL");[m
+[31m-    return 0;[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/Basics/bin/singlylinkedlist b/Basics/bin/singlylinkedlist[m
+[1mdeleted file mode 100644[m
+[1mindex 968c30c..0000000[m
+[1m--- a/Basics/bin/singlylinkedlist[m
+[1m+++ /dev/null[m
+[36m@@ -1,64 +0,0 @@[m
+[31m-[m
+[31m-//Single linked list[m
+[31m-#include <stdio.h>[m
+[31m-#include <stdlib.h>[m
+[31m-[m
+[31m-struct Node[m
+[31m-{[m
+[31m-    int data;[m
+[31m-    struct Node *next;[m
+[31m-};[m
+[31m-[m
+[31m-int main() [m
+[31m-{[m
+[31m-    struct Node n1,n2,n3,n4;[m
+[31m-    n1.data = 4;[m
+[31m-    n2.data = 6;[m
+[31m-    n3.data = 9;[m
+[31m-    n4.data = 12;[m
+[31m-    n1.next = NULL;[m
+[31m-    printf("%d->",n2.data);[m
+[31m-    printf("%d-",n3.data);[m
+[31m-    printf("%d-",n4.data);[m
+[31m-    printf("%d->",n1.data);[m
+[31m-    printf("NULL");[m
+[31m-    return 0;[m
+[31m-}[m
+[31m-[m
+[31m-void insertElement(struct Node **head , int val)[m
+[31m-{[m
+[31m-    struct Node*newNode = malloc(sizeof(struct Node));[m
+[31m-    if(newNode==NULL)[m
+[31m-    {[m
+[31m-        printf("Can't insert element\n");[m
+[31m-        return ;[m
+[31m-    }[m
+[31m-    struct Node *temp = *head;[m
+[31m-    if(*head == NULL)[m
+[31m-    {[m
+[31m-        *head=newNode;[m
+[31m-        return;[m
+[31m-    }[m
+[31m-    while(temp->next != NULL)[m
+[31m-    {[m
+[31m-        temp = temp -> data;[m
+[31m-    }[m
+[31m-    temp -> next = NULL;[m
+[31m-}[m
+[31m-void printlinkedlist(struct Node *head)[m
+[31m-{[m
+[31m-    struct Node *temp=head;[m
+[31m-    while(temp != NULL)[m
+[31m-    {[m
+[31m-        printf("%d->",temp->data);[m
+[31m-        temp = temp->next;[m
+[31m-    }[m
+[31m-    printf("NULL");[m
+[31m-}[m
+[31m-int main()[m
+[31m-{[m
+[31m-    struct Node *head=NULL;[m
+[31m-    insertElement(&head,10);[m
+[31m-    insertElement(&head,20);[m
+[31m-    printlinkedlist(head);[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/DSA/04_Recursion_Backtracking/01_Recursion/recursion_practice.c b/DSA/04_Recursion_Backtracking/01_Recursion/recursion_practice.c[m
+[1mindex 83f45b0..1cfeb02 100644[m
+[1m--- a/DSA/04_Recursion_Backtracking/01_Recursion/recursion_practice.c[m
+[1m+++ b/DSA/04_Recursion_Backtracking/01_Recursion/recursion_practice.c[m
+[36m@@ -237,8 +237,6 @@[m [mint main()[m
+     printf("%d",sum(n));[m
+     return 0;[m
+ }[m
+[31m-*/[m
+[31m-[m
+ [m
+ [m
+ #include <stdio.h>[m
+[36m@@ -261,4 +259,28 @@[m [mint main()[m
+     }[m
+     printf("%d",n);[m
+     return 0;[m
+[32m+[m[32m}[m
+[32m+[m[32m*/[m
+[32m+[m
+[32m+[m[32m//1 Count occurrence of a digit[m
+[32m+[m
+[32m+[m[32m#include <stdio.h>[m
+[32m+[m
+[32m+[m[32mint count(int n,int digit)[m
+[32m+[m[32m{[m
+[32m+[m[32m    if (n==0)[m
+[32m+[m[32m        return 0;[m
+[32m+[m[32m    if (n%10==digit)[m
+[32m+[m[32m        return 1 + count(n/10,digit);[m
+[32m+[m[32m    else[m
+[32m+[m[32m        return count(n/10,digit);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mint main()[m
+[32m+[m[32m{[m
+[32m+[m[32m    int n,digit;[m
+[32m+[m[32m    scanf("%d",&n);[m
+[32m+[m[32m    scanf("%d",&digit);[m
+[32m+[m[32m    printf("%d",count(n,digit));[m
+[32m+[m[32m    return 0;[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/DSA/06_Stack/stack.c b/DSA/06_Stack/stack.c[m
+[1mindex 0a3510f..c9666be 100644[m
+[1m--- a/DSA/06_Stack/stack.c[m
+[1m+++ b/DSA/06_Stack/stack.c[m
+[36m@@ -35,12 +35,12 @@[m [mint main()[m
+     }[m
+     return 0;[m
+ }[m
+[31m-*/[m
+[32m+[m[32m*git /[m
+ [m
+ [m
+ #include <stdio.h>[m
+ #include <stdlib.h>[m
+[31m-#include <stdbool.h>[m
+[32m+[m[32m#inclgitude <stdbool.h>[m
+ [m
+ int top=-1;[m
+ int size;[m
+[36m@@ -122,4 +122,24 @@[m [mStack application:-[m
+ //4-94109*3+74()()******/[m
+ //4-941093+74()()******/*[m
+ //4-94109374()()******/*+[m
+[31m-//494109374()()******/*+-[m
+\ No newline at end of file[m
+[32m+[m[32m//494109374()()******/*+-[m
+[32m+[m
+[32m+[m[32m//Baseball game leetcode:-[m
+[32m+[m[32m/*[m
+[32m+[m[32m#include <stdlib.h>[m
+[32m+[m[32m#define totalsumofrecord[1000];[m
+[32m+[m[32mint top=-1;[m
+[32m+[m[32mfor(int i=0;i<operation;i++){[m
+[32m+[m[32m    if(strcmp[operation]=="C",0){[m
+[32m+[m[32m        top--;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    else if(strcmp[operation]=="D",0){[m
+[32m+[m[32m        totalsumofrecord=previousand*2;[m
+[32m+[m[32m        top++;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    else if(strcmp[operation]=="+",0){[m
+[32m+[m[32m        totalsumofrecord=operation[i-1]+operation[i-2];[m
+[32m+[m[32m        top++;[m
+[32m+[m[32m    }[m
+[32m+[m[32m}[m
+[32m+[m[32m*/[m
+\ No newline at end of file[m
+[1mdiff --git a/DSA/Queue/basic_queue.c b/DSA/Queue/basic_queue.c[m
+[1mdeleted file mode 100644[m
+[1mindex 5be7351..0000000[m
+[1m--- a/DSA/Queue/basic_queue.c[m
+[1m+++ /dev/null[m
+[36m@@ -1,142 +0,0 @@[m
+[31m-/*[m
+[31m-#include <stdio.h>[m
+[31m-#define size 5[m
+[31m-int queue[size];[m
+[31m-int front = -1;[m
+[31m-int rear = -1;[m
+[31m-void enqueue(int x){[m
+[31m-    if(rear==size-1){[m
+[31m-        printf("Queue overflow\n");[m
+[31m-        return;[m
+[31m-    }[m
+[31m-    if(front==-1){[m
+[31m-        front = 0;[m
+[31m-    }[m
+[31m-    rear++;[m
+[31m-    queue[rear]=x;[m
+[31m-    printf("Value insertion in queue: %d\n",x);[m
+[31m-}[m
+[31m-void dequeue(int y){[m
+[31m-    printf("Value removed from queue: %d\n",queue[front]);[m
+[31m-    if (front == rear){[m
+[31m-        front = rear = -1;[m
+[31m-    }[m
+[31m-    front++;[m
+[31m-}[m
+[31m-[m
+[31m-void peek(){[m
+[31m-    if(rear==size-1){[m
+[31m-        printf("queue is empty");[m
+[31m-        return;[m
+[31m-    }[m
+[31m-    printf("%d",queue[front]);[m
+[31m-}[m
+[31m-[m
+[31m-int main(){[m
+[31m-    enqueue(10);[m
+[31m-    enqueue(20);[m
+[31m-    dequeue(10);[m
+[31m-    return 0;[m
+[31m-}[m
+[31m-*/[m
+[31m-[m
+[31m-[m
+[31m-#include <stdio.h>[m
+[31m-#define SIZE 5[m
+[31m-[m
+[31m-int queue[SIZE];[m
+[31m-int front = -1;[m
+[31m-int rear = -1;[m
+[31m-[m
+[31m-void enqueue(int value)[m
+[31m-{[m
+[31m-    if (rear == SIZE - 1)[m
+[31m-    {[m
+[31m-        printf("Queue Overflow\n");[m
+[31m-    }[m
+[31m-    else[m
+[31m-    {[m
+[31m-        if (front == -1)[m
+[31m-        {[m
+[31m-            front = 0;[m
+[31m-        }[m
+[31m-[m
+[31m-        rear++;[m
+[31m-        queue[rear] = value;[m
+[31m-[m
+[31m-        printf("Element inserted\n");[m
+[31m-    }[m
+[31m-}[m
+[31m-[m
+[31m-void dequeue()[m
+[31m-{[m
+[31m-    if (front == -1)[m
+[31m-    {[m
+[31m-        printf("Queue Underflow\n");[m
+[31m-    }[m
+[31m-    else[m
+[31m-    {[m
+[31m-        printf("Deleted element: %d\n", queue[front]);[m
+[31m-[m
+[31m-        if (front == rear)[m
+[31m-        {[m
+[31m-            front = rear = -1;[m
+[31m-        }[m
+[31m-        else[m
+[31m-        {[m
+[31m-            front++;[m
+[31m-        }[m
+[31m-    }[m
+[31m-}[m
+[31m-[m
+[31m-void display()[m
+[31m-{[m
+[31m-    if (front == -1)[m
+[31m-    {[m
+[31m-        printf("Queue is Empty\n");[m
+[31m-    }[m
+[31m-    else[m
+[31m-    {[m
+[31m-        printf("Queue elements: ");[m
+[31m-[m
+[31m-        for (int i = front; i <= rear; i++)[m
+[31m-        {[m
+[31m-            printf("%d ", queue[i]);[m
+[31m-        }[m
+[31m-[m
+[31m-        printf("\n");[m
+[31m-    }[m
+[31m-}[m
+[31m-[m
+[31m-int main()[m
+[31m-{[m
+[31m-    int choice, value;[m
+[31m-[m
+[31m-    while (1)[m
+[31m-    {[m
+[31m-        printf("\n1. Enqueue");[m
+[31m-        printf("\n2. Dequeue");[m
+[31m-        printf("\n3. Display");[m
+[31m-        printf("\n4. Exit");[m
+[31m-        printf("\nEnter your choice: ");[m
+[31m-        scanf("%d", &choice);[m
+[31m-        switch (choice)[m
+[31m-        {[m
+[31m-            case 1:[m
+[31m-                printf("Enter value: ");[m
+[31m-                scanf("%d", &value);[m
+[31m-                enqueue(value);[m
+[31m-                break;[m
+[31m-            case 2:[m
+[31m-                dequeue();[m
+[31m-                break;[m
+[31m-            case 3:[m
+[31m-                display();[m
+[31m-                break;[m
+[31m-            case 4:[m
+[31m-                return 0;[m
+[31m-            default:[m
+[31m-                printf("Invalid Choice\n");[m
+[31m-        }[m
+[31m-    }[m
+[31m-}[m
+\ No newline at end of file[m
